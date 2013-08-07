@@ -6,18 +6,26 @@
     
     ubuntu server
     
-######2.安装必要的软件
+######2.安装必要的软件(在root用户下)
 
     #切换到root用户： 
       sudo su
+      
+**
+      
     #修改源 
     #修改ubuntu server默认前缀us改为cn即可改为国内源
       vim /etc/apt/sources.list
     #更新源
       apt-get -y update
+      apt-get -y upgrade (可选)
+      
+**
+
     #安装git curl 及必要的依赖包
       apt-get -y install curl git-core python-software-properties software-properties-common
-    
+**
+
     #安装nginx
     #添加nginx源
       add-apt-repository ppa:nginx/stable
@@ -31,12 +39,14 @@
     #启动nginx
       service nginx start
     #当遇到端口占用的问题时，修改/etc/nginx/sites-available/default文件 注释掉IPV6的配置
-    
+**
+
     #安装nodejs
       add-apt-repository ppa:chris-lea/node.js
       apt-get -y update
       apt-get -y install nodejs
-      
+**
+
     #数据库安装 mysql 或者 postgresql 依个人使用而定
     #安装mysql
       apt-get install mysql-server
@@ -54,14 +64,16 @@
       创建属于用户mlx的数据库 blog_production
       # create database blog_production owner mlx;
       # \q
-    
-    #创建新用户deployer
+**
+
+    #创建新用户deployer (在root下)
       (So if you get an error that "admin" group does not exist, simply replace it with "sudo". adduser deployer --ingroup sudo)
       adduser deployer --ingroup sudo
       su deployer
       cd
-    
-    #在deployer下安装rbenv
+**
+
+    #在用户deployer下安装rbenv
       curl https://raw.github.com/fesplugas/rbenv-installer/master/bin/rbenv-installer | bash
     #添加下面代码到.bashrc
     -------------------------------------------------------------------
@@ -74,13 +86,16 @@
     -------------------------------------------------------------------
     #执行如下代码使上面修改生效
       . ~/.bashrc
+**      
+      
     #安装ruby
       rbenv bootstrap-ubuntu-12-04
       rbenv install 2.0.0-p247
       rbenv global 2.0.0-p247
       gem install bundler --no-ri --no-rdoc
-      rbenv rehash
-    
+      rbenv rehash   
+**
+
     #更新gem源
       gem sources -a http://ruby.taobao.org/：增加新镜像
       gem sources -r https://rubygems.org/：移除原有镜像
