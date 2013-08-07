@@ -1,10 +1,9 @@
 
-
 #####Deploy Rails project to VPS 部署服务器环境搭建篇
     
 ######1.准备部署环境    
     
-    ubuntu server
+    ubuntu server (推荐ubuntu server 12.04 LTS)
     
 ######2.安装必要的软件(在root用户下)
 
