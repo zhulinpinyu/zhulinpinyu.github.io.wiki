@@ -72,7 +72,7 @@
       su deployer
       cd
 **
-
+#####以下在新建的用户deployer下完成
     #在用户deployer下安装rbenv
       curl https://raw.github.com/fesplugas/rbenv-installer/master/bin/rbenv-installer | bash
     #添加下面代码到.bashrc
@@ -88,7 +88,7 @@
       . ~/.bashrc
 **      
       
-    #安装ruby
+    #在用户deployer下安装ruby
       rbenv bootstrap-ubuntu-12-04
       rbenv install 2.0.0-p247
       rbenv global 2.0.0-p247
@@ -96,7 +96,7 @@
       rbenv rehash   
 **
 
-    #更新gem源
+    #在用户deployer下更新gem源
       gem sources -a http://ruby.taobao.org/：增加新镜像
       gem sources -r https://rubygems.org/：移除原有镜像
       gem sources -l；查看镜像列表（必须确保只有淘宝一个镜像地址）
