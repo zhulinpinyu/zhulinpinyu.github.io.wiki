@@ -1,3 +1,5 @@
+参考链接：[http://hawstein.com/posts/1.7.html](http://hawstein.com/posts/1.7.html)
+
 #####写一个函数处理一个MxN的矩阵，如果矩阵中某个元素为0，那么把它所在的行和列都置为0.
 
 ####示例
