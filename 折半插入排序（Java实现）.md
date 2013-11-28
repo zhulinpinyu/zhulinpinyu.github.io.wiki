@@ -1,6 +1,9 @@
-BinaryInsertSort
+`总结 非原创`
+####原理
+    该算法是直接插入排序的优化。先确定要插入的位置然后移位。
 
-    
+####算法实现
+
     public class BinaryInsertSort {
     
         public static void main(String[] args) {
